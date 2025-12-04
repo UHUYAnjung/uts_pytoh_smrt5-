@@ -1,0 +1,81 @@
+import time, sys
+
+def get_dynamic_char(length):
+    """
+    Fitur 1: Dynamic Visual Weight (Bobot Visual Dinamis)
+    """
+    if length < 10:
+        return "."
+    elif length < 25:
+        return ":"
+    elif length < 45:
+        return "="
+    else:
+        return "#"
+
+# --- KONFIGURASI ---
+durasi_detik = 10  # Durasi total program berjalan (dalam detik)
+terminal_width = 80
+# -------------------
+
+try:
+    start_time = time.time() # Catat waktu mulai
+    keep_running = True
+    
+    print(f"Program akan berjalan selama {durasi_detik} detik...")
+    time.sleep(1)
+
+    while keep_running: 
+        
+        # --- Loop Membesar ---
+        for i in range(1, 9):
+            # Hitung dan Cek sisa waktu (Logika Timer tetap dipertahankan)
+            elapsed = time.time() - start_time
+            remaining = durasi_detik - elapsed
+            
+            if remaining <= 0:
+                keep_running = False
+                break
+            
+            length = i * i
+            char = get_dynamic_char(length)
+            
+            # Logika Fitur 2: Symmetrical Gate
+            gap_size = max(0, terminal_width - (length * 2))
+            gap = " " * gap_size
+            
+            # Output TANPA Info Timer
+            visual = f"{char * length}{gap}{char * length}"
+            print(visual)
+            
+            time.sleep(0.1)
+
+        if not keep_running:
+            break
+
+        # --- Loop Mengecil ---
+        for i in range(7, 1, -1):
+            # Hitung dan Cek sisa waktu (Logika Timer tetap dipertahankan)
+            elapsed = time.time() - start_time
+            remaining = durasi_detik - elapsed
+            
+            if remaining <= 0:
+                keep_running = False
+                break
+                
+            length = i * i
+            char = get_dynamic_char(length)
+            
+            gap_size = max(0, terminal_width - (length * 2))
+            gap = " " * gap_size
+            
+            # Output TANPA Info Timer
+            visual = f"{char * length}{gap}{char * length}"
+            print(visual)
+            
+            time.sleep(0.1)
+
+    print("\n--- DURASI SELESAI: Program Berhenti Otomatis ---")
+
+except KeyboardInterrupt:
+    sys.exit()
